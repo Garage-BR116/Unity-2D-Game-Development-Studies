@@ -6,94 +6,81 @@ public class EnemyPatrol : MonoBehaviour
 {
 
     public float speed = 1f;
-    public float minX;
-    public float maxX;
-    public float waitingTime = 2f;
+    public float wallAware = 0.5f;
+    public LayerMask groundLayer;
+    public float playerAware = 3f;
+    public float aimingTime = 0.5f;
+    public float shootingTime = 1.5f;
 
-    private GameObject _target;
+    private Rigidbody2D _rigidbody;
     private Animator _animator;
     private Weapon _weapon;
 
+    // Movement
+    private Vector2 _movement;
+    private bool _facingRight;
+
+    private bool _isAttacking;
+
     void Awake()
     {
+        _rigidbody = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
         _weapon = GetComponentInChildren<Weapon>();
     }
 
     void Start()
     {
-        UpdateTarget();
-        StartCoroutine("PatrolToTarget");
+        LookDirection();
     }
 
     void Update()
     {
-        
+        FacingDirection();
     }
 
-    private void UpdateTarget()
+    private void FixedUpdate()
     {
-        /*
-            { Target } : alcance definido pela distancia entre as variaveis "Min" e "Max";
-            { Min } : se move para esquerda;
-            { Max } : se move para direita;
-        */
+        OnMove();
+    }
 
-        // se for a primeira vez, criar target com a menor coordenada;
-        if (_target == null)
-        {
-            _target = new GameObject("Target");
-            _target.transform.position = new Vector2(minX, transform.position.y);
-            transform.localScale = new Vector3(-1, 1, 1);
-            return;
-        }
+    private void LateUpdate()
+    {
+        _animator.SetBool("Idle", _rigidbody.velocity == Vector2.zero);
+    }
 
-        // se estivemos posicionado a esquerda, mude o target para a direita;
-        if (_target.transform.position.x == minX)
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if(_isAttacking == false && collision.CompareTag("Player"))
         {
-            _target.transform.position = new Vector2(maxX, transform.position.y);
-            transform.localScale = new Vector3(1, 1, 1);
-        }
-
-        // se estivemos posicionado a direita, mude o target para a esquerda;
-        else if (_target.transform.position.x == maxX) 
-        {
-            _target.transform.position = new Vector2(minX, transform.position.y);
-            transform.localScale = new Vector3(-1, 1, 1);
+            StartCoroutine(AimAndShoot());
         }
     }
 
-    private IEnumerator PatrolToTarget()
+    private void Flip()
     {
-        // Corotina para mover o enimigo;
-        while(Vector2.Distance(transform.position, _target.transform.position) > 0.05f)
-        {
+        _facingRight = !_facingRight;
+        float localScaleX = transform.localScale.x;
+        localScaleX = localScaleX * -1f;
+        transform.localScale = new Vector3( localScaleX, transform.localScale.y,
+        transform.localScale.z );
+    }
 
-            _animator.SetBool("Idle", false);
+    private IEnumerator AimAndShoot()
+    {
+        float speedBackup = speed;
+        speed = 0f;
 
-            // Se move ate alcançar o Target;
-            Vector2 direction = _target.transform.position - transform.position;
-            float xDirection = direction.x;
+        _isAttacking = true;
 
-            transform.Translate(direction.normalized * speed * Time.deltaTime);
-
-            yield return null;
-        }
-
-        Debug.Log("Target reached");
-        transform.position = new Vector2(_target.transform.position.x, transform.position.y);
-        UpdateTarget();
-        
-        _animator.SetBool("Idle", true);
+        yield return new WaitForSeconds(aimingTime);
 
         _animator.SetTrigger("Shoot");
 
-        Debug.Log("Waiting for " + waitingTime + " seconds");
-        yield return new WaitForSeconds(waitingTime);
-        
+        yield return new WaitForSeconds(shootingTime);
 
-        Debug.Log("Waited enough, let's update the target and move again");
-        StartCoroutine("PatrolToTarget");
+        _isAttacking = false;
+        speed = speedBackup;
     }
 
     public void CanShoot()
@@ -103,4 +90,113 @@ public class EnemyPatrol : MonoBehaviour
             _weapon.Shoot();
         }
     }
+
+    #region Movement
+
+    private void OnMove()
+    {
+        float horizontalVelocity = speed;
+
+        if (_facingRight == false)
+        {
+            horizontalVelocity = horizontalVelocity * -1f;   
+        }
+
+        _rigidbody.velocity = new Vector2(horizontalVelocity, _rigidbody.velocity.y);
+    }
+
+    private void FacingDirection()
+    {
+        Vector2 direction = Vector2.right;
+
+        if (_facingRight == false)
+        {
+            direction = Vector2.left;
+        }
+
+        if (_isAttacking == false)
+        {
+           if (Physics2D.Raycast(transform.position, direction, wallAware, groundLayer))
+            {
+                Flip();
+            }
+        }
+    }
+
+    private void LookDirection(){
+
+        if (transform.localScale.x <0f)
+        {
+            _facingRight = false;
+        } else if (transform.localScale.x > 0f)
+        {
+            _facingRight = true;
+        }
+    }
+
+    #endregion
+
+    // private void UpdateTarget()
+    // {
+    //     /*
+    //         { Target } : alcance definido pela distancia entre as variaveis "Min" e "Max";
+    //         { Min } : se move para esquerda;
+    //         { Max } : se move para direita;
+    //     */
+
+    //     // se for a primeira vez, criar target com a menor coordenada;
+    //     if (_target == null)
+    //     {
+    //         _target = new GameObject("Target");
+    //         _target.transform.position = new Vector2(minX, transform.position.y);
+    //         transform.localScale = new Vector3(-1, 1, 1);
+    //         return;
+    //     }
+
+    //     // se estivemos posicionado a esquerda, mude o target para a direita;
+    //     if (_target.transform.position.x == minX)
+    //     {
+    //         _target.transform.position = new Vector2(maxX, transform.position.y);
+    //         transform.localScale = new Vector3(1, 1, 1);
+    //     }
+
+    //     // se estivemos posicionado a direita, mude o target para a esquerda;
+    //     else if (_target.transform.position.x == maxX) 
+    //     {
+    //         _target.transform.position = new Vector2(minX, transform.position.y);
+    //         transform.localScale = new Vector3(-1, 1, 1);
+    //     }
+    // }
+
+    // private IEnumerator PatrolToTarget()
+    // {
+    //     // Corotina para mover o enimigo;
+    //     while(Vector2.Distance(transform.position, _target.transform.position) > 0.05f)
+    //     {
+
+    //         _animator.SetBool("Idle", false);
+
+    //         // Se move ate alcançar o Target;
+    //         Vector2 direction = _target.transform.position - transform.position;
+    //         float xDirection = direction.x;
+
+    //         transform.Translate(direction.normalized * speed * Time.deltaTime);
+
+    //         yield return null;
+    //     }
+
+    //     transform.position = new Vector2(_target.transform.position.x, transform.position.y);
+    //     UpdateTarget();
+        
+    //     _animator.SetBool("Idle", true);
+
+    //     _animator.SetTrigger("Shoot");
+
+    //     yield return new WaitForSeconds(waitingTime);
+        
+
+    //     Debug.Log("Waited enough, let's update the target and move again");
+    //     StartCoroutine("PatrolToTarget");
+    // }
+
 }
