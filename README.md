@@ -1,2 +1,27 @@
-# Unity-2D-Game-Development-Studies
-Estudos práticos de desenvolvimento de jogos 2D utilizando Unity Engine e C#. Projeto desenvolvido para consolidar conhecimentos em programação, animação, física, sistemas de colisão, construção de cenários e implementação de mecânicas de gameplay.
+Unity 2D – Platformer Development
+
+Projeto de estudos desenvolvido durante o curso Introdução ao Unity para videogames 2D – Domestika.
+
+O objetivo é aplicar fundamentos de desenvolvimento de jogos utilizando Unity e C#, explorando a criação de mecânicas, interação entre objetos e construção de ambientes 2D.
+
+Conhecimentos praticados
+
+Programação orientada a componentes com C#.
+
+Controle de personagens e processamento de inputs.
+
+Animações e gerenciamento de estados com Animator.
+
+Física 2D, colisões e detecção de interações.
+
+Construção de cenários utilizando Tilemap.
+
+Implementação de câmera e mecânicas de gameplay.
+
+Desenvolvimento de interfaces e efeitos visuais.
+
+Tecnologias
+
+Unity C# 2D Game Development Git
+
+Status: Em desenvolvimento.
