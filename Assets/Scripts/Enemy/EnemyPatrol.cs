@@ -19,7 +19,6 @@ public class EnemyPatrol : MonoBehaviour
     // Movement
     private Vector2 _movement;
     private bool _facingRight;
-
     private bool _isAttacking;
 
     void Awake()
@@ -109,6 +108,10 @@ public class EnemyPatrol : MonoBehaviour
     {
         Vector2 direction = Vector2.right;
 
+        Vector3 adjustHeightOfRayCastALittleDown = new Vector3( transform.position.x,
+            transform.position.y - 0.025f,
+            transform.position.z );
+
         if (_facingRight == false)
         {
             direction = Vector2.left;
@@ -116,7 +119,7 @@ public class EnemyPatrol : MonoBehaviour
 
         if (_isAttacking == false)
         {
-           if (Physics2D.Raycast(transform.position, direction, wallAware, groundLayer))
+           if (Physics2D.Raycast(adjustHeightOfRayCastALittleDown, direction, wallAware, groundLayer))
             {
                 Flip();
             }
