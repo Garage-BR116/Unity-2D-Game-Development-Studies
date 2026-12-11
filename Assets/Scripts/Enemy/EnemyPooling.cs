@@ -7,6 +7,8 @@ public class EnemyPooling : MonoBehaviour
     public GameObject prefabEnemy;
     public int amountSpawm = 10;
     public int instantiateGap = 5;
+
+    private int totalEnemiesSpawned = 0;
     
     // Start is called before the first frame update
     void Start()
@@ -33,6 +35,13 @@ public class EnemyPooling : MonoBehaviour
 
     private GameObject GetEnemyFromPool()
     {
+        
+        if (totalEnemiesSpawned >= amountSpawm)
+        {
+            CancelInvoke("GetEnemyFromPool");
+            return null;
+        }
+        
         GameObject enemy = null;
 
         for ( int i = 0; i < transform.childCount; i++ )
@@ -49,6 +58,8 @@ public class EnemyPooling : MonoBehaviour
             AddEnemyPool();
             enemy = transform.GetChild(transform.childCount - 1).gameObject;
         }
+
+        totalEnemiesSpawned++;
 
         enemy.transform.position = this.transform.position;
         enemy.SetActive(true);
