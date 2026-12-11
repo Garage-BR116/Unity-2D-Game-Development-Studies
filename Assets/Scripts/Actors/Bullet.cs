@@ -6,18 +6,49 @@ public class Bullet : MonoBehaviour
 {
     public float speed = 2f;
     public Vector2 direction;
-
     public float livingTime = 3f;
+    public Color initialColor = Color.white;
+    public Color finalColor;
 
+    private SpriteRenderer _renderer;
+    private Rigidbody2D _rigidbody;
+    private float _startingTime;
+
+    void Awake()
+    {
+        _renderer = GetComponent<SpriteRenderer>();
+        _rigidbody = GetComponent<Rigidbody2D>();
+    }
+    
     void Start()
     {
+        _startingTime = Time.time;
         //Destroy the bullet after some time
         Destroy(gameObject, livingTime);
     }
 
     void Update()
     {   
-        Vector2 movement = direction.normalized * speed * Time.deltaTime;
-        transform.position = new Vector2( transform.position.x + movement.x, transform.position.y + movement.y );
+        float _timeSinceStarted = Time.time - _startingTime;
+        float _percentageCompleted = _timeSinceStarted / livingTime;
+
+        _renderer.color = Color.Lerp(initialColor, finalColor, _percentageCompleted);
     }
+
+    void FixedUpdate()
+    {
+        Vector2 movement = direction.normalized * speed;
+        _rigidbody.velocity = movement;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            Debug.Log("Encontre al player");
+        }
+
+    }
+
+    // transform.position = new Vector2( transform.position.x + movement.x, transform.position.y + movement.y );
 }
