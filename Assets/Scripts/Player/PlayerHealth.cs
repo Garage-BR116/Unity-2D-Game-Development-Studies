@@ -56,7 +56,6 @@ public class PlayerHealth : MonoBehaviour
         _renderer.color = Color.red;
 
         yield return new WaitForSeconds(0.1f);
-        _rigidbody.AddForce(Vector2.left * 2, ForceMode2D.Impulse);
 
         _renderer.color = Color.white;
     }
