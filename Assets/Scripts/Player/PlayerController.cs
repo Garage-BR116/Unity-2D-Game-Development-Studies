@@ -11,6 +11,9 @@ public class PlayerController : MonoBehaviour
     public float jumpForce;
     public float groundCheckRadius;
 
+    private float knockbackVelocity;
+    [SerializeField] private float knockbackDecay = 10f;
+
     public Transform groundCheck;
     public LayerMask groundLayer;
 
@@ -93,9 +96,26 @@ public class PlayerController : MonoBehaviour
     {
         _movement = new Vector2(horizontalInput, 0f);
         float horizontalVelocity = _movement.normalized.x * speed;
+
+        // Knockback direction based on the bullet's movement direction.
+        // Implemented with assistance from ChatGPT.
+        knockbackVelocity = Mathf.MoveTowards(
+            knockbackVelocity,
+            0f,
+            knockbackDecay * Time.fixedDeltaTime
+        );
+
+        _rigidbody.velocity = new Vector2(
+            horizontalVelocity + knockbackVelocity,
+            _rigidbody.velocity.y
+        );
         
-        _rigidbody.velocity = new Vector2(horizontalVelocity,
-            _rigidbody.velocity.y);
+        // _rigidbody.velocity = new Vector2(horizontalVelocity,
+        //     _rigidbody.velocity.y);
+    }
+    public void ApplyKnockback(float force)
+    {
+        knockbackVelocity += force;
     }
 
     void Joystick()

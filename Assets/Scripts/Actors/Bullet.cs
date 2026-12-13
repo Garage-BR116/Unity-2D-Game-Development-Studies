@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+    public int damage;
     public float speed = 2f;
     public Vector2 direction;
     public float livingTime = 3f;
@@ -45,9 +46,19 @@ public class Bullet : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            Debug.Log("Encontre al player");
-        }
+            collision.SendMessageUpwards("AddDamage", damage);
 
+            // Knockback direction based on the bullet's movement direction.
+            // Implemented with assistance from ChatGPT.
+
+            float knockbackDirection = direction.x;
+
+            PlayerController player = collision.gameObject.GetComponent<PlayerController>();
+
+            player.ApplyKnockback(knockbackDirection * 5f);
+
+            Destroy(gameObject);
+        }
     }
 
     // transform.position = new Vector2( transform.position.x + movement.x, transform.position.y + movement.y );
