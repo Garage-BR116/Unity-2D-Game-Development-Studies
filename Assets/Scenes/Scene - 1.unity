@@ -475,6 +475,7 @@ GameObject:
   - component: {fileID: 151266009}
   - component: {fileID: 151266010}
   - component: {fileID: 151266005}
+  - component: {fileID: 151266015}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -695,6 +696,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   speed: 1.5
+--- !u!114 &151266015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151266003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bca5bcbe5da2e46b952e479d25bcb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  totalHealth: 3
 --- !u!1 &259787795
 GameObject:
   m_ObjectHideFlags: 0
@@ -1737,7 +1751,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.480937, y: -0.10946828, z: -10}
+  m_LocalPosition: {x: -0.4821186, y: -0.10946828, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 260760827}
@@ -7142,8 +7156,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2135720704}
   - component: {fileID: 2135720705}
-  m_Layer: 0
-  m_Name: Health
+  m_Layer: 11
+  m_Name: HurtBox
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
