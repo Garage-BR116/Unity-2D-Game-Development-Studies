@@ -1260,7 +1260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemy: {fileID: 1024288934623163370, guid: 40fc6e49bebf61f47a67b847b66f577d, type: 3}
-  amountSpawm: 1
+  amountSpawm: 2
   instantiateGap: 5
 --- !u!1 &399159341
 GameObject:
@@ -1918,7 +1918,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &581744747
 Transform:
   m_ObjectHideFlags: 0
