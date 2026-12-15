@@ -30,13 +30,13 @@ public class PlayerInputController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Z))
         {   
-            comboController.RegisterInput(KeyCode.Z);
+            playerController.keyCodeZ = true;
         }
 
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            comboController.RegisterInput(KeyCode.X);
-        }
+        // if (Input.GetKeyDown(KeyCode.X))
+        // {
+        //     comboController.RegisterInput(KeyCode.X);
+        // }
     }
 
     /*void ColorSpriteChange() {
