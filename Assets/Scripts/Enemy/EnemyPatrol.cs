@@ -14,6 +14,7 @@ public class EnemyPatrol : MonoBehaviour
 
     private Rigidbody2D _rigidbody;
     private Animator _animator;
+    private AudioSource _audio;
     private Weapon _weapon;
 
     // Movement
@@ -25,6 +26,7 @@ public class EnemyPatrol : MonoBehaviour
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
+        _audio = GetComponent<AudioSource>();
         _weapon = GetComponentInChildren<Weapon>();
     }
 
@@ -86,6 +88,7 @@ public class EnemyPatrol : MonoBehaviour
         if (_weapon != null)
         {
             _weapon.Shoot();
+            _audio.Play();
         }
     }
 
