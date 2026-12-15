@@ -11,10 +11,11 @@ GameObject:
   - component: {fileID: 1024288934623163368}
   - component: {fileID: 1024288934623163371}
   - component: {fileID: 6597109035315299247}
+  - component: {fileID: 2358184749977592839}
+  - component: {fileID: 4645429061551392652}
   - component: {fileID: 8467346828515940498}
   - component: {fileID: 7740709270170356629}
-  - component: {fileID: 4645429061551392652}
-  - component: {fileID: 2358184749977592839}
+  - component: {fileID: 7221490316296325568}
   m_Layer: 13
   m_Name: Enemy Big Weapon
   m_TagString: Enemy
@@ -36,6 +37,7 @@ Transform:
   - {fileID: 540244027571615525}
   - {fileID: 3521680743422372701}
   - {fileID: 1438372740882207554}
+  - {fileID: 324430995371596964}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -111,6 +113,43 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!50 &2358184749977592839
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024288934623163370}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 6200000, guid: f8a01f41bcc5f8b4bb2a921bb75fe4b9, type: 2}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
+--- !u!58 &4645429061551392652
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024288934623163370}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.022926208, y: -0.09513843}
+  serializedVersion: 2
+  m_Radius: 0.06250801
 --- !u!114 &8467346828515940498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,6 +162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38e04c607b5080449a32960d532a88a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  countShoot: 1
   speed: 1
   wallAware: 0.5
   groundLayer:
@@ -146,43 +186,65 @@ MonoBehaviour:
   prefab: {fileID: 7493580220736514697, guid: 0d3fe72aa28800f4288426ff83705b22, type: 3}
   point: {fileID: 3521680743422372701}
   livingTime: 0.4
---- !u!58 &4645429061551392652
-CircleCollider2D:
+--- !u!114 &7221490316296325568
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1024288934623163370}
   m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.022926208, y: -0.09513843}
-  serializedVersion: 2
-  m_Radius: 0.06250801
---- !u!50 &2358184749977592839
-Rigidbody2D:
-  serializedVersion: 4
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 350cfabb303c13f4baa8ab2e8965bcf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &4717510176875169399
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1024288934623163370}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 6200000, guid: f8a01f41bcc5f8b4bb2a921bb75fe4b9, type: 2}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 4
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 324430995371596964}
+  - component: {fileID: 3351516933013068647}
+  m_Layer: 11
+  m_Name: HurtBox
+  m_TagString: Enemy
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &324430995371596964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4717510176875169399}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.86206895, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1024288934623163368}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!70 &3351516933013068647
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4717510176875169399}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.049659006, y: -0.019863576}
+  m_Size: {x: 0.23609877, y: 0.34734005}
+  m_Direction: 0
 --- !u!1 &4876330558853430031
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7740709270170356629}
   - component: {fileID: 4645429061551392652}
   - component: {fileID: 2358184749977592839}
+  - component: {fileID: 417413759308367023}
   m_Layer: 13
   m_Name: Enemy Small Pistol
   m_TagString: Enemy
@@ -36,6 +37,7 @@ Transform:
   - {fileID: 540244027571615525}
   - {fileID: 3521680743422372701}
   - {fileID: 1438372740882207554}
+  - {fileID: 5011165539754388690}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -123,6 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38e04c607b5080449a32960d532a88a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  countShoot: 2
   speed: 1
   wallAware: 0.5
   groundLayer:
@@ -130,7 +133,7 @@ MonoBehaviour:
     m_Bits: 256
   playerAware: 3
   aimingTime: 0.5
-  shootingTime: 1.5
+  shootingTime: 1
 --- !u!114 &7740709270170356629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,6 +186,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &417413759308367023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024288934623163370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 350cfabb303c13f4baa8ab2e8965bcf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4876330558853430031
 GameObject:
   m_ObjectHideFlags: 0
@@ -240,6 +255,53 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2, y: 0.15}
   m_EdgeRadius: 0
+--- !u!1 &8045589524188605809
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5011165539754388690}
+  - component: {fileID: 4692773196301504299}
+  m_Layer: 11
+  m_Name: HurtBox
+  m_TagString: Enemy
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5011165539754388690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8045589524188605809}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.86206895, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1024288934623163368}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!70 &4692773196301504299
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8045589524188605809}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.049659006, y: -0.019863576}
+  m_Size: {x: 0.23609877, y: 0.34734005}
+  m_Direction: 0
 --- !u!1 &8413312643767294920
 GameObject:
   m_ObjectHideFlags: 0
