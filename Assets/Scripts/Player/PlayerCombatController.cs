@@ -8,10 +8,6 @@ public class PlayerCombatController : MonoBehaviour
     {
         switch (combo)
         {
-            case "Z":
-                Debug.Log("COMBO EXECUTADO: Ataque Triplo");
-                break;
-
             case "ZZZ":
                 Debug.Log("COMBO EXECUTADO: Ataque Triplo");
                 break;
