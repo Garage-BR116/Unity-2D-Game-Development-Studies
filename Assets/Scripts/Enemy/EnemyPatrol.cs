@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class EnemyPatrol : MonoBehaviour
 {
-
+    public int countShoot;
     public float speed = 1f;
     public float wallAware = 0.5f;
     public LayerMask groundLayer;
     public float playerAware = 3f;
-    public float aimingTime = 0.5f;
-    public float shootingTime = 1.5f;
+    public float aimingTime;
+    public float shootingTime;
 
     private Rigidbody2D _rigidbody;
     private Animator _animator;
@@ -48,14 +48,6 @@ public class EnemyPatrol : MonoBehaviour
         _animator.SetBool("Idle", _rigidbody.velocity == Vector2.zero);
     }
 
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        if(_isAttacking == false && collision.CompareTag("Player"))
-        {
-            StartCoroutine(AimAndShoot());
-        }
-    }
-
     private void Flip()
     {
         _facingRight = !_facingRight;
@@ -65,21 +57,28 @@ public class EnemyPatrol : MonoBehaviour
         transform.localScale.z );
     }
 
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if(_isAttacking == false && collision.CompareTag("Player"))
+        {
+            StartCoroutine("AimAndShoot");
+        }
+    }
+
     private IEnumerator AimAndShoot()
     {
-        float speedBackup = speed;
-        speed = 0f;
-
         _isAttacking = true;
 
         yield return new WaitForSeconds(aimingTime);
 
-        _animator.SetTrigger("Shoot");
-
-        yield return new WaitForSeconds(shootingTime);
-
-        _isAttacking = false;
-        speed = speedBackup;
+        for (int i = 0; i < countShoot; i++)
+        {
+            _animator.SetTrigger("Shoot");
+            
+            yield return new WaitForSeconds(shootingTime);
+        }
+        
+        _isAttacking = false; 
     }
 
     public void CanShoot()
@@ -99,6 +98,11 @@ public class EnemyPatrol : MonoBehaviour
         if (_facingRight == false)
         {
             horizontalVelocity = horizontalVelocity * -1f;   
+        }
+
+        if (_isAttacking)
+        {
+            horizontalVelocity = 0f;    
         }
 
         _rigidbody.velocity = new Vector2(horizontalVelocity, _rigidbody.velocity.y);
@@ -138,6 +142,16 @@ public class EnemyPatrol : MonoBehaviour
     }
 
     #endregion
+
+    private void OnEnable()
+    {
+        _isAttacking = false;
+    }
+    private void OnDisable()
+    {
+        StopCoroutine("AimAndShoot");
+        _isAttacking = false;
+    }
 
     // private void UpdateTarget()
     // {
