@@ -10,6 +10,10 @@ public class Bullet : MonoBehaviour
     public float livingTime = 3f;
     public Color initialColor = Color.white;
     public Color finalColor;
+    public bool _returning;
+
+    // PlayerCollision
+    public float knockbackMultipleForcePerBullet;
 
     private SpriteRenderer _renderer;
     private Rigidbody2D _rigidbody;
@@ -44,7 +48,7 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
+        if (_returning == false && collision.CompareTag("Player"))
         {
             collision.SendMessageUpwards("AddDamage", damage);
 
@@ -53,10 +57,31 @@ public class Bullet : MonoBehaviour
 
             float knockbackDirection = direction.x;
 
-            PlayerController player = collision.gameObject.GetComponent<PlayerController>();
+            PlayerController player = collision.GetComponentInParent<PlayerController>();
 
-            player.ApplyKnockback(knockbackDirection * 5f);
+            player.ApplyKnockback(knockbackDirection * knockbackMultipleForcePerBullet);
 
+            Destroy(gameObject);
+        }
+
+        if (_returning == true && collision.CompareTag("Enemy"))
+        {
+            collision.SendMessageUpwards("AddDamage");
+            Destroy(gameObject);
+        }
+
+    }
+
+    public void AddDamage(bool Bullet)
+    {
+        if(Bullet)
+        {
+            _returning = true;
+            direction = direction * -1f;
+            speed = speed * 2f;
+        }
+        else
+        {
             Destroy(gameObject);
         }
     }
