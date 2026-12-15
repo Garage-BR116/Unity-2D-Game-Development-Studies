@@ -4,28 +4,16 @@ using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
 {
-    private bool _isAttacking;
-    private Animator _animator;
+    private PlayerController _playerController;
 
     private void Awake()
     {
-        _animator = GetComponent<Animator>();
-    }
-
-    private void LateUpdate()
-    {
-        if(_animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"))
-        {
-            _isAttacking = true;
-        } else
-        {
-            _isAttacking = false;
-        }
+        _playerController = GetComponent<PlayerController>();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(_isAttacking == true)
+        if(_playerController.isAttack == true)
         {
             if (collision.CompareTag("Enemy"))
             {
