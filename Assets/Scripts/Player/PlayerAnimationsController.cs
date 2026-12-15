@@ -7,6 +7,7 @@ public class PlayerAnimationsController : MonoBehaviour
     public PlayerController playerController;
 
     [SerializeField] private Animator _animator;
+    [SerializeField] private AudioSource _audio;
     
     // LongIndle Anim;
     private float _longIdleTime = 5f;
@@ -20,6 +21,7 @@ public class PlayerAnimationsController : MonoBehaviour
     void Start()
     {
         _animator = GetComponent<Animator>();
+        _audio = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -47,10 +49,17 @@ public class PlayerAnimationsController : MonoBehaviour
             playerController.isAttack = false;
         }
 
-        if(playerController.keyCodeZ && playerController.isGrounded && !playerController.isAttack)
+        if (playerController.keyCodeZ)
         {
-            _animator.SetTrigger("Attack");
+            // Consome o comando imediatamente
             playerController.keyCodeZ = false;
+
+            // Só executa se estiver no chão e não estiver atacando
+            if (playerController.isGrounded && !playerController.isAttack)
+            {
+                _animator.SetTrigger("Attack");
+                _audio.Play();
+            }
         }
     }
 
