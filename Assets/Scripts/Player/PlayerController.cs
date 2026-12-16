@@ -15,6 +15,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float knockbackDecay = 10f;
 
     public Transform groundCheck;
+    
+    public Transform playerInitialPosition;
     public LayerMask groundLayer;
 
     private bool _isGrounded;
@@ -172,5 +174,10 @@ public class PlayerController : MonoBehaviour
         localScaleX = localScaleX * -1f;
         transform.localScale = new Vector3( localScaleX, transform.localScale.y,
         transform.localScale.z );
+    }
+
+    public void ReturnToInitialPosition()
+    {
+        transform.position = playerInitialPosition.transform.position;
     }
 }
